@@ -1,0 +1,1073 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#172f83">
+<title>Daily Task Manager</title>
+
+<style>
+:root{
+ --bg:#a9c1ff;
+ --navy:#071b55;
+ --navy2:#102c75;
+ --card:#071d59;
+ --pink:#e000e8;
+ --purple:#bd38e8;
+ --blue:#528bff;
+ --white:#f7f8ff;
+ --muted:#a5b5e5;
+ --line:#ffffff15;
+}
+
+*{box-sizing:border-box}
+
+body{
+ margin:0;
+ font-family:Inter,system-ui,-apple-system,sans-serif;
+ background:var(--bg);
+ color:white;
+ min-height:100vh;
+}
+
+button,input,textarea{font:inherit}
+button{cursor:pointer;border:0}
+
+.app{
+ max-width:650px;
+ min-height:100vh;
+ margin:auto;
+ padding:0 17px 100px;
+ background:linear-gradient(155deg,#244da7,#172f83 60%,#3155a2);
+ box-shadow:0 0 35px #152d7150;
+}
+
+/* HEADER */
+
+header{padding:30px 5px 25px}
+
+.nav{
+ display:flex;
+ align-items:center;
+ justify-content:space-between;
+ margin-bottom:35px;
+}
+
+.nav-left,.nav-right{
+ display:flex;
+ align-items:center;
+ gap:19px;
+}
+
+.nav-btn{
+ background:transparent;
+ color:#c6d5ff;
+ font-size:24px;
+ padding:3px;
+}
+
+.brand{
+ font-size:13px;
+ font-weight:750;
+ letter-spacing:1px;
+ color:#c4d2ff;
+}
+
+.greeting{
+ font-size:29px;
+ font-weight:800;
+ letter-spacing:-1px;
+ line-height:1.25;
+ margin-bottom:8px;
+}
+
+.subtitle{
+ color:#b7c7f3;
+ font-size:13px;
+}
+
+/* SEARCH */
+
+.searchbox{
+ display:none;
+ margin-top:20px;
+}
+
+.searchbox.show{display:block}
+
+.searchbox input{
+ width:100%;
+ padding:13px 16px;
+ border-radius:13px;
+ border:1px solid #ffffff30;
+ outline:none;
+ color:white;
+ background:#071b5570;
+}
+
+.searchbox input::placeholder{color:#a9b9ed}
+
+/* CATEGORY */
+
+.section-label{
+ font-size:12px;
+ font-weight:750;
+ letter-spacing:2px;
+ color:#a9bcec;
+ margin-bottom:15px;
+}
+
+.categories{
+ display:grid;
+ grid-template-columns:1fr 1fr;
+ gap:13px;
+ margin-bottom:32px;
+}
+
+.category{
+ background:linear-gradient(145deg,#071746,#06133f);
+ border-radius:24px;
+ padding:19px 16px 15px;
+ min-width:0;
+ box-shadow:0 8px 16px #07133f35;
+ border:1px solid #ffffff0b;
+}
+
+.category-count{
+ font-size:12px;
+ color:#9eafe2;
+ margin-bottom:6px;
+}
+
+.category-name{
+ font-size:20px;
+ font-weight:800;
+}
+
+.progress{
+ height:5px;
+ background:#354a83;
+ border-radius:10px;
+ margin-top:17px;
+ overflow:hidden;
+}
+
+.progress-fill{
+ height:100%;
+ border-radius:10px;
+ width:0%;
+ transition:width .3s;
+}
+
+.pink-fill{
+ background:linear-gradient(90deg,#a900df,#f000ef);
+}
+
+.blue-fill{
+ background:linear-gradient(90deg,#3573ee,#65a8ff);
+}
+
+/* TASK SECTION */
+
+.task-heading{
+ display:flex;
+ align-items:center;
+ justify-content:space-between;
+ margin-bottom:15px;
+}
+
+.task-heading .section-label{margin:0}
+
+.task-heading small{
+ color:#9eafe2;
+ font-size:11px;
+}
+
+.tabs{
+ display:flex;
+ gap:8px;
+ margin-bottom:15px;
+}
+
+.tab{
+ background:#102765;
+ color:#9fb2e8;
+ padding:9px 15px;
+ border-radius:20px;
+ font-size:11px;
+ font-weight:750;
+}
+
+.tab.active{
+ background:#ffffff20;
+ color:white;
+ border:1px solid #ffffff25;
+}
+
+/* TASK CARDS */
+
+.task-list{
+ display:flex;
+ flex-direction:column;
+ gap:11px;
+}
+
+.task{
+ display:flex;
+ align-items:center;
+ gap:13px;
+ background:linear-gradient(120deg,#061847,#071e5b);
+ border-radius:23px;
+ padding:19px 16px;
+ min-height:83px;
+ box-shadow:0 5px 13px #06133f30;
+ border:1px solid #ffffff08;
+ transition:.25s;
+}
+
+.task.removing{
+ transform:translateX(110%);
+ opacity:0;
+}
+
+.check{
+ width:27px;
+ height:27px;
+ flex:0 0 27px;
+ border-radius:50%;
+ background:transparent;
+ border:2px solid #5585e6;
+ color:white;
+ font-size:14px;
+ display:grid;
+ place-items:center;
+}
+
+.check.pink{border-color:#d32bdc}
+.check.done{
+ background:#3777e6;
+ border-color:#3777e6;
+}
+
+.task-main{
+ flex:1;
+ min-width:0;
+ cursor:pointer;
+}
+
+.task-title{
+ font-size:15px;
+ font-weight:650;
+ overflow-wrap:anywhere;
+}
+
+.task.completed .task-title{
+ text-decoration:line-through;
+ color:#9baedb;
+}
+
+.task-meta{
+ font-size:10px;
+ color:#91a7df;
+ margin-top:5px;
+}
+
+.task-time{
+ font-size:10px;
+ color:#81aaff;
+ font-weight:750;
+ white-space:nowrap;
+}
+
+.task-time.overdue{color:#ff8294}
+.task-time.soon{color:#ffbd69}
+
+/* EMPTY */
+
+.empty{
+ background:#071b55;
+ border-radius:22px;
+ padding:40px 15px;
+ text-align:center;
+ color:#a9b9ed;
+}
+
+.empty-icon{font-size:32px;margin-bottom:10px}
+.empty b{display:block;color:white;font-size:16px;margin-bottom:5px}
+
+/* ADD BUTTON */
+
+.add{
+ position:fixed;
+ bottom:30px;
+ right:max(25px,calc((100vw - 610px)/2));
+ width:65px;
+ height:65px;
+ border-radius:50%;
+ color:white;
+ font-size:35px;
+ font-weight:300;
+ background:linear-gradient(145deg,#ef00eb,#bd00d7);
+ box-shadow:0 7px 25px #e000e880;
+ display:grid;
+ place-items:center;
+ z-index:4;
+}
+
+/* MODAL */
+
+.modal{
+ display:none;
+ position:fixed;
+ inset:0;
+ background:#020b2dcc;
+ backdrop-filter:blur(7px);
+ z-index:5;
+ justify-content:center;
+ align-items:flex-end;
+}
+
+.modal.show{display:flex}
+
+.sheet{
+ background:linear-gradient(145deg,#122c72,#071a4c);
+ width:100%;
+ max-width:650px;
+ max-height:92vh;
+ overflow:auto;
+ border-radius:27px 27px 0 0;
+ padding:23px 20px calc(25px + env(safe-area-inset-bottom));
+ border:1px solid #ffffff1c;
+}
+
+.handle{
+ width:40px;
+ height:4px;
+ background:#657bb4;
+ border-radius:10px;
+ margin:-8px auto 20px;
+}
+
+.sheet h2{
+ font-size:21px;
+ margin:0 0 5px;
+}
+
+.sheet-sub{
+ color:#aab9e9;
+ font-size:12px;
+ margin-bottom:20px;
+}
+
+.field{margin:14px 0}
+
+.field label{
+ display:block;
+ font-size:12px;
+ font-weight:700;
+ color:#c0cff5;
+ margin-bottom:7px;
+}
+
+.field input,.field textarea{
+ width:100%;
+ background:#071947;
+ border:1px solid #ffffff24;
+ color:white;
+ border-radius:12px;
+ padding:13px;
+ outline:none;
+}
+
+.field input:focus,.field textarea:focus{
+ border-color:#d52be5;
+}
+
+.field textarea{
+ min-height:85px;
+ resize:vertical;
+}
+
+.field input::placeholder,.field textarea::placeholder{
+ color:#8095cc;
+}
+
+.grid{
+ display:grid;
+ grid-template-columns:1fr 1fr;
+ gap:10px;
+}
+
+.form-divider{
+ border:0;
+ border-top:1px solid #ffffff18;
+ margin:19px 0;
+}
+
+.form-label{
+ font-size:13px;
+ font-weight:750;
+ color:#dca4ff;
+ margin-bottom:10px;
+}
+
+.actions{
+ display:flex;
+ gap:9px;
+ margin-top:20px;
+}
+
+.primary,.secondary,.danger{
+ padding:13px;
+ border-radius:12px;
+ font-size:13px;
+ font-weight:750;
+}
+
+.primary{
+ flex:1;
+ background:linear-gradient(110deg,#ba00d8,#e000e8);
+ color:white;
+}
+
+.secondary{
+ background:#243e7e;
+ color:white;
+}
+
+.danger{
+ background:#542344;
+ color:#ffb4ca;
+}
+
+.detail-line{
+ padding:12px 0;
+ border-bottom:1px solid #ffffff19;
+}
+
+.detail-label{
+ font-size:10px;
+ letter-spacing:1px;
+ color:#91a9e7;
+ font-weight:750;
+ text-transform:uppercase;
+}
+
+.detail-value{
+ margin-top:4px;
+ font-size:14px;
+ white-space:pre-wrap;
+ overflow-wrap:anywhere;
+}
+
+.note{
+ text-align:center;
+ font-size:10px;
+ color:#a2b3e7;
+ margin-top:17px;
+}
+
+.toast{
+ display:none;
+ position:fixed;
+ bottom:105px;
+ left:50%;
+ transform:translateX(-50%);
+ background:#06133f;
+ color:white;
+ border:1px solid #ffffff25;
+ padding:12px 17px;
+ border-radius:12px;
+ z-index:9;
+ max-width:90%;
+ font-size:12px;
+}
+
+@media(min-width:600px){
+ .modal{align-items:center;padding:20px}
+ .sheet{border-radius:25px}
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="app">
+
+<header>
+
+ <div class="nav">
+
+  <div class="nav-left">
+   <button class="nav-btn" aria-label="Daily Tasks">☰</button>
+   <span class="brand">MY TASK SPACE</span>
+  </div>
+
+  <div class="nav-right">
+   <button class="nav-btn" id="searchBtn" aria-label="Search">⌕</button>
+   <button class="nav-btn" id="notifyBtn" aria-label="Notifications">♧</button>
+  </div>
+
+ </div>
+
+ <div class="greeting">What's up, <span id="greetingName">Arshad</span>!</div>
+ <div class="subtitle" id="today"></div>
+
+ <div class="searchbox" id="searchbox">
+  <input id="searchInput" placeholder="Search your tasks...">
+ </div>
+
+</header>
+
+<main>
+
+ <div class="section-label">CATEGORIES</div>
+
+ <div class="categories">
+
+  <div class="category">
+   <div class="category-count" id="pendingCount">0 tasks</div>
+   <div class="category-name">Pending</div>
+   <div class="progress">
+    <div class="progress-fill pink-fill" id="pendingProgress"></div>
+   </div>
+  </div>
+
+  <div class="category">
+   <div class="category-count" id="completedCount">0 tasks</div>
+   <div class="category-name">Completed</div>
+   <div class="progress">
+    <div class="progress-fill blue-fill" id="completedProgress"></div>
+   </div>
+  </div>
+
+ </div>
+
+ <div class="task-heading">
+  <div class="section-label">MY TASKS</div>
+  <small id="taskCount"></small>
+ </div>
+
+ <div class="tabs">
+  <button class="tab active" id="pendingTab">Pending</button>
+  <button class="tab" id="completedTab">Completed History</button>
+ </div>
+
+ <section class="task-list" id="taskList"></section>
+
+ <div class="note">Your tasks are saved on this device.</div>
+
+</main>
+</div>
+
+<button class="add" id="addBtn">+</button>
+
+<!-- TASK EDITOR -->
+
+<div class="modal" id="editor">
+
+ <div class="sheet">
+
+  <div class="handle"></div>
+
+  <h2 id="editorHeading">Create New Task</h2>
+  <div class="sheet-sub">Plan your day and stay productive.</div>
+
+  <form id="taskForm">
+
+   <div class="field">
+    <label>Task title *</label>
+    <input id="title" maxlength="120" required placeholder="Enter task title">
+   </div>
+
+   <div class="field">
+    <label>Description / Details</label>
+    <textarea id="description" placeholder="Write task details..."></textarea>
+   </div>
+
+   <hr class="form-divider">
+
+   <div class="form-label">📅 Deadline</div>
+
+   <div class="grid">
+    <div class="field">
+     <label>Deadline date</label>
+     <input type="date" id="deadlineDate">
+    </div>
+
+    <div class="field">
+     <label>Deadline time</label>
+     <input type="time" id="deadlineTime">
+    </div>
+   </div>
+
+   <hr class="form-divider">
+
+   <div class="form-label">🔔 Reminder</div>
+
+   <div class="grid">
+    <div class="field">
+     <label>Reminder date</label>
+     <input type="date" id="reminderDate">
+    </div>
+
+    <div class="field">
+     <label>Reminder time</label>
+     <input type="time" id="reminderTime">
+    </div>
+   </div>
+
+   <div class="actions">
+    <button type="button" class="secondary" id="cancelEdit">Cancel</button>
+    <button type="submit" class="primary">Save Task</button>
+   </div>
+
+  </form>
+
+ </div>
+</div>
+
+<!-- DETAILS -->
+
+<div class="modal" id="details">
+
+ <div class="sheet">
+
+  <div class="handle"></div>
+
+  <h2 id="detailTitle">Task details</h2>
+
+  <div id="detailContent"></div>
+
+  <div class="actions" id="detailActions"></div>
+
+ </div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script>
+'use strict';
+
+const KEY='daily-task-manager-v1';
+
+let tasks=load();
+let view='pending';
+let editingId=null;
+let detailId=null;
+
+const $=id=>document.getElementById(id);
+
+function load(){
+ try{
+  let d=JSON.parse(localStorage.getItem(KEY));
+  return Array.isArray(d)?d:[];
+ }catch(e){return []}
+}
+
+function persist(){
+ localStorage.setItem(KEY,JSON.stringify(tasks));
+ render();
+}
+
+function uid(){
+ return Date.now().toString(36)+Math.random().toString(36).slice(2,8);
+}
+
+function remaining(t){
+ return t.deadline?new Date(t.deadline).getTime()-Date.now():null;
+}
+
+function fmt(ms){
+ ms=Math.abs(ms);
+ let s=Math.floor(ms/1000);
+ let d=Math.floor(s/86400);
+ s%=86400;
+ let h=Math.floor(s/3600);
+ s%=3600;
+ let m=Math.floor(s/60);
+ if(d)return `${d}d ${h}h`;
+ if(h)return `${h}h ${m}m`;
+ return `${Math.max(1,m)}m`;
+}
+
+function timeText(t){
+ let r=remaining(t);
+ if(r===null)return 'No deadline';
+ return r<0?'Overdue '+fmt(r):fmt(r)+' left';
+}
+
+function esc(s){
+ return String(s??'').replace(/[&<>"']/g,c=>({
+ '&':'&amp;','<':'&lt;','>':'&gt;',
+ '"':'&quot;',"'":'&#39;'
+ }[c]));
+}
+
+function toast(s){
+ $('toast').textContent=s;
+ $('toast').style.display='block';
+ clearTimeout(toast.timer);
+ toast.timer=setTimeout(()=>$('toast').style.display='none',2500);
+}
+
+function sortedPending(){
+ return tasks.filter(t=>!t.completed).sort((a,b)=>{
+  let x=tTime(a),y=tTime(b);
+  if(x===null&&y===null)return a.created-b.created;
+  if(x===null)return 1;
+  if(y===null)return -1;
+  return x-y;
+ });
+}
+
+function tTime(t){
+ return t.deadline?new Date(t.deadline).getTime():null;
+}
+
+function render(){
+
+ let p=sortedPending();
+ let c=tasks.filter(t=>t.completed)
+ .sort((a,b)=>(b.completedAt||0)-(a.completedAt||0));
+
+ $('pendingCount').textContent=p.length+' tasks';
+ $('completedCount').textContent=c.length+' tasks';
+
+ let total=tasks.length||1;
+ $('pendingProgress').style.width=(p.length/total*100)+'%';
+ $('completedProgress').style.width=(c.length/total*100)+'%';
+
+ $('pendingTab').classList.toggle('active',view==='pending');
+ $('completedTab').classList.toggle('active',view==='completed');
+
+ $('addBtn').style.display=view==='pending'?'grid':'none';
+
+ let list=view==='pending'?p:c;
+ let search=$('searchInput').value.trim().toLowerCase();
+
+ if(search){
+  list=list.filter(t=>
+   t.title.toLowerCase().includes(search)||
+   (t.description||'').toLowerCase().includes(search)
+  );
+ }
+
+ $('taskCount').textContent=list.length+' tasks';
+
+ $('taskList').innerHTML=list.length?list.map(t=>{
+
+  let r=remaining(t);
+  let cl=r!==null&&r<0&&view==='pending'
+   ?'overdue'
+   :r!==null&&r<3600000&&r>=0?'soon':'';
+
+  return `
+   <div class="task ${t.completed?'completed':''}" id="row-${esc(t.id)}">
+
+    <button class="check ${t.completed?'done':t.id.charCodeAt(0)%2?'pink':''}"
+     data-check="${esc(t.id)}">
+     ${t.completed?'✓':''}
+    </button>
+
+    <div class="task-main" data-open="${esc(t.id)}">
+     <div class="task-title">${esc(t.title)}</div>
+     <div class="task-meta">
+      ${t.deadline?'Due '+esc(new Date(t.deadline).toLocaleString()):'No deadline'}
+      ${t.reminder?' · 🔔 Reminder':''}
+     </div>
+    </div>
+
+    <div class="task-time ${cl}">
+     ${view==='completed'?'Completed':esc(timeText(t))}
+    </div>
+
+   </div>
+  `;
+ }).join('')
+ :`
+  <div class="empty">
+   <div class="empty-icon">${view==='pending'?'◯':'✓'}</div>
+   <b>${view==='pending'?'Nothing planned yet':'No completed tasks'}</b>
+   ${view==='pending'?'Tap + to add your first task.':'Completed tasks will appear here.'}
+  </div>
+ `;
+}
+
+function datePart(v){
+ if(!v)return '';
+ let d=new Date(v);
+ return `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`;
+}
+
+function openEditor(t=null){
+
+ editingId=t?.id||null;
+
+ $('editorHeading').textContent=t?'Edit Task':'Create New Task';
+ $('title').value=t?.title||'';
+ $('description').value=t?.description||'';
+
+ $('deadlineDate').value=datePart(t?.deadline);
+ $('deadlineTime').value=t?.deadline?new Date(t.deadline).toTimeString().slice(0,5):'';
+
+ $('reminderDate').value=datePart(t?.reminder);
+ $('reminderTime').value=t?.reminder?new Date(t.reminder).toTimeString().slice(0,5):'';
+
+ $('editor').classList.add('show');
+}
+
+function close(id){
+ $(id).classList.remove('show');
+}
+
+function combine(d,t){
+ if(!d&&!t)return null;
+ if(!d||!t)throw Error('Enter both date and time.');
+ let n=new Date(`${d}T${t}`).getTime();
+ if(!Number.isFinite(n))throw Error('Invalid date/time.');
+ return n;
+}
+
+$('taskForm').onsubmit=e=>{
+ e.preventDefault();
+
+ try{
+
+  let title=$('title').value.trim();
+  let dl=combine($('deadlineDate').value,$('deadlineTime').value);
+  let rm=combine($('reminderDate').value,$('reminderTime').value);
+
+  if(!title)throw Error('Task title is required.');
+  if(rm&&rm<Date.now())throw Error('Reminder must be in the future.');
+  if(rm&&dl&&rm>dl)throw Error('Reminder must not be later than deadline.');
+
+  if(editingId){
+
+   let t=tasks.find(x=>x.id===editingId);
+
+   Object.assign(t,{
+    title,
+    description:$('description').value.trim(),
+    deadline:dl,
+    reminder:rm,
+    reminded:false
+   });
+
+  }else{
+
+   tasks.push({
+    id:uid(),
+    title,
+    description:$('description').value.trim(),
+    deadline:dl,
+    reminder:rm,
+    created:Date.now(),
+    completed:false,
+    reminded:false
+   });
+
+  }
+
+  persist();
+  close('editor');
+  toast('Task saved successfully.');
+
+ }catch(err){
+  toast(err.message);
+ }
+};
+
+function complete(id,done=true){
+
+ let t=tasks.find(x=>x.id===id);
+ if(!t)return;
+
+ if(done){
+
+  let row=document.getElementById('row-'+CSS.escape(id));
+
+  if(row){
+   row.classList.add('removing');
+
+   setTimeout(()=>{
+    t.completed=true;
+    t.completedAt=Date.now();
+    persist();
+   },240);
+
+  }else{
+   t.completed=true;
+   t.completedAt=Date.now();
+   persist();
+  }
+
+ }else{
+
+  t.completed=false;
+  t.completedAt=null;
+  t.reminded=false;
+  persist();
+
+ }
+}
+
+function openDetails(id){
+
+ let t=tasks.find(x=>x.id===id);
+ if(!t)return;
+
+ detailId=id;
+ $('detailTitle').textContent=t.title;
+
+ let data=[
+  ['Description',t.description||'No description'],
+  ['Created',new Date(t.created).toLocaleString()],
+  ['Deadline',t.deadline?new Date(t.deadline).toLocaleString():'Not set'],
+  ['Remaining',t.completed?'Completed':timeText(t)],
+  ['Reminder',t.reminder?new Date(t.reminder).toLocaleString():'Not set'],
+  ['Status',t.completed?'Completed':'Pending']
+ ];
+
+ $('detailContent').innerHTML=data.map(([k,v])=>`
+  <div class="detail-line">
+   <div class="detail-label">${esc(k)}</div>
+   <div class="detail-value">${esc(v)}</div>
+  </div>
+ `).join('');
+
+ $('detailActions').innerHTML=t.completed
+ ?`
+  <button class="secondary" id="restoreTask">Restore</button>
+  <button class="danger" id="deleteTask">Delete</button>
+  <button class="primary" id="closeDetail">Close</button>
+ `
+ :`
+  <button class="secondary" id="editTask">Edit</button>
+  <button class="danger" id="deleteTask">Delete</button>
+  <button class="primary" id="markDone">Complete</button>
+ `;
+
+ $('details').classList.add('show');
+}
+
+$('detailActions').onclick=e=>{
+
+ let id=detailId;
+
+ if(e.target.id==='closeDetail')close('details');
+
+ if(e.target.id==='editTask'){
+  let t=tasks.find(x=>x.id===id);
+  close('details');
+  openEditor(t);
+ }
+
+ if(e.target.id==='markDone'){
+  close('details');
+  complete(id);
+ }
+
+ if(e.target.id==='restoreTask'){
+  complete(id,false);
+  close('details');
+ }
+
+ if(e.target.id==='deleteTask'&&confirm('Permanently delete this task?')){
+  tasks=tasks.filter(t=>t.id!==id);
+  persist();
+  close('details');
+  toast('Task deleted.');
+ }
+};
+
+$('taskList').onclick=e=>{
+
+ let c=e.target.closest('[data-check]');
+
+ if(c){
+  complete(c.dataset.check,view==='pending');
+  return;
+ }
+
+ let o=e.target.closest('[data-open]');
+ if(o)openDetails(o.dataset.open);
+};
+
+$('addBtn').onclick=()=>openEditor();
+
+$('cancelEdit').onclick=()=>close('editor');
+
+$('pendingTab').onclick=()=>{
+ view='pending';
+ render();
+};
+
+$('completedTab').onclick=()=>{
+ view='completed';
+ render();
+};
+
+$('searchBtn').onclick=()=>{
+ $('searchbox').classList.toggle('show');
+ if($('searchbox').classList.contains('show'))$('searchInput').focus();
+ else{
+  $('searchInput').value='';
+  render();
+ }
+};
+
+$('searchInput').oninput=render;
+
+$('notifyBtn').onclick=async()=>{
+
+ if(!('Notification'in window)){
+  toast('Notifications unsupported in this browser.');
+  return;
+ }
+
+ let p=await Notification.requestPermission();
+
+ toast(p==='granted'?'Notifications enabled.':'Permission not granted.');
+};
+
+function checkReminders(){
+
+ if(!('Notification'in window)||Notification.permission!=='granted')return;
+
+ let now=Date.now();
+ let changed=false;
+
+ tasks.forEach(t=>{
+
+  if(!t.completed&&t.reminder&&t.reminder<=now&&!t.reminded){
+
+   t.reminded=true;
+   changed=true;
+
+   try{
+    new Notification('Task reminder',{body:t.title,tag:'task-'+t.id});
+   }catch(e){}
+
+  }
+ });
+
+ if(changed)localStorage.setItem(KEY,JSON.stringify(tasks));
+}
+
+$('today').textContent=new Intl.DateTimeFormat(undefined,{
+ weekday:'long',day:'numeric',month:'long',year:'numeric'
+}).format(new Date());
+
+setInterval(()=>{
+ render();
+ checkReminders();
+},15000);
+
+checkReminders();
+render();
+
+</script>
+</body>
+</html>
